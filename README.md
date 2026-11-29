@@ -35,6 +35,7 @@ quirkySlug('beans, toast', 'Here is a quick recipe: heat the beans in a pan, toa
 - [Development](#development)
 - [Releasing](#releasing)
 - [License](#license)
+- [Credits](CREDITS.md)
 
 ## Install
 
@@ -391,7 +392,7 @@ Files:
 | `quirky-slugger.config.json` | Shared algorithm settings (`maxWords`, `patternSpread`, default `lang`, …). |
 | `langs/` | Language packs (`en`, `de`, `es`) and `samples.json` for the example site. |
 | `test.js` | The test suite. |
-| `example/` | The example site (`server.js`, `index.html`, `settings-help.json`). Published. `npm start` from a clone, or `node node_modules/@mouseba11/quirky-slugger/example/server.js` from an install. |
+| `example/` | The example site (`server.js`, `index.html`, `settings-help.json`, `snail.svg`, `credits.html`). Published. `npm start` from a clone, or `node node_modules/@mouseba11/quirky-slugger/example/server.js` from an install. |
 | `docs/` | Algorithm documentation. |
 
 Changes to titles and wording are mostly edits under `langs/`. Algorithm settings stay in `quirky-slugger.config.json`. If you change `index.js`, read [`docs/ALGORITHM.agents.md`](docs/ALGORITHM.agents.md) first: the output is deterministic, so small changes to how the seed is built can change every result.
@@ -410,4 +411,4 @@ A change to the default configuration or to how choices are derived from the see
 
 ## License
 
-[MIT](LICENSE)
+The code is [MIT](LICENSE). The snail icon is not. It is [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), credited in [CREDITS.md](CREDITS.md).
