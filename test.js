@@ -645,19 +645,30 @@ const samples = require('./langs/samples.json');
 assert.strictEqual(api.explain(CONTROL_KEYWORDS, CONTROL_TEXT).lang, 'en');
 assert.strictEqual(api.explain(CONTROL_KEYWORDS, CONTROL_TEXT, { lang: 'en' }).lang, 'en');
 
-const deSample = samples.de;
+function shippedSample(entry) {
+  const list = Array.isArray(entry) ? entry : [entry];
+  assert.ok(list.length >= 3, 'each language ships several samples');
+  list.forEach((item) => {
+    assert.ok(item && String(item.keywords || '').trim(), 'a sample needs keywords');
+    assert.strictEqual(typeof item.text, 'string');
+  });
+  return list[0];
+}
+
+const deSample = shippedSample(samples.de);
 const deOut = api(deSample.keywords, deSample.text, { lang: 'de', seed: 'demo' });
 assert.ok(deOut.slug && deOut.title, 'German pack returns a slug and title');
 assert.strictEqual(api.explain(deSample.keywords, deSample.text, { lang: 'de' }).lang, 'de');
 assert.ok(/und/.test(deOut.slug) || /baked-beans/.test(deOut.slug), `unexpected German slug: ${deOut.slug}`);
 
-const esSample = samples.es;
+const esSample = shippedSample(samples.es);
 const esOut = api(esSample.keywords, esSample.text, { lang: 'es', seed: 'demo' });
 assert.ok(esOut.slug && esOut.title, 'Spanish pack returns a slug and title');
 assert.strictEqual(api.explain(esSample.keywords, esSample.text, { lang: 'es' }).lang, 'es');
 
 // Sample weights stay near 50/40/10 in every shipped language.
-[['en', samples.en], ['de', samples.de], ['es', samples.es]].forEach(([code, sample]) => {
+[['en', samples.en], ['de', samples.de], ['es', samples.es]].forEach(([code, entry]) => {
+  const sample = shippedSample(entry);
   const weights = api.keywordWeights(sample.keywords, sample.text, { lang: code });
   near(weights[0].weight, 0.5);
   near(weights[1].weight, 0.4);
