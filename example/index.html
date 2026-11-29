@@ -117,7 +117,7 @@
   </label>
   <span class="muted">Same input and same seed always give the same slug.</span>
 </div>
-<p class="muted">Opening this tab loads the sample and the config from Config. Refresh cycles the other samples for this language, fills the form, and runs Generate. The baked beans text is the first sample.</p>
+<p class="muted">Opening this tab loads the sample and the config from Config. Refresh cycles the built-in samples, fills the form, and runs Generate.</p>
 
 <div id="result" hidden>
   <fieldset id="output">
@@ -156,7 +156,7 @@
 <p id="configStatus" class="warn"></p>
 
 <h2>Test sample</h2>
-<p class="muted">Keywords and text for the tester. The baked beans sample is the first of several. Switching to Tester fills the form with this. Refresh on Tester steps through the other built-in samples for this language.</p>
+<p class="muted">Keywords and text for the tester. Switching to Tester fills the form with this. Refresh on Tester steps through the built-in samples.</p>
 <label for="sampleKeywords">Keywords (comma separated)</label>
 <input type="text" id="sampleKeywords" autocomplete="off">
 <label for="sampleText" id="sampleTextLabel">Text (first 256 words are used)</label>
@@ -231,7 +231,12 @@ function sampleList(lang) {
   const list = Array.isArray(raw) ? raw : (raw && typeof raw === 'object' ? [raw] : []);
   return list
     .filter((item) => item && typeof item === 'object')
-    .map((item) => ({ keywords: String(item.keywords || ''), text: String(item.text || '') }));
+    .map((item) => ({
+      keywords: Array.isArray(item.keywords)
+        ? item.keywords.map((keyword) => String(keyword).trim()).filter(Boolean).join(', ')
+        : String(item.keywords || ''),
+      text: String(item.text || '')
+    }));
 }
 
 function sampleFor(lang) {

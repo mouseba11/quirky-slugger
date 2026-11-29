@@ -27,7 +27,7 @@ Run `npm test` after every change. It takes about 10 seconds because it runs sta
 | `index.js` | The whole algorithm and the public API (`quirkySlug`, `explain`, `keywordWeights`, `slugify`), including `options.lang` / locale hooks. | The **method** changes. |
 | `quirky-slugger.config.json` | Shared algorithm settings only (`maxWords`, `patternSpread`, default `lang`, the `...Factor` values, …). | You change scoring / length / quirk / joiner-variant defaults. |
 | `langs/*.json` | Language packs (`en`, `de`, `es`): **patterns**, templates, connectors, stop words, joiner, `locale`. | You want different **wording**, a new pattern, or a new language. Most content changes belong here. |
-| `langs/samples.json` | Example-site samples per language, a list of `{ keywords, text }`. The first is the baked-beans demo. Published with the package so the example site can load them from an install. | The demo samples change. |
+| `langs/samples.json` | Example-site samples. `en` is a list of `{ label, keywords, text }`. `keywords` may be a string or an array. Published with the package so the example site can load them from an install. | The demo samples change. |
 | `package.json` | Name (`@mouseba11/quirky-slugger`), scripts, and the `files` whitelist that decides what is published. | A file must be added to or kept out of the package, or you add a language pack. |
 | `test.js` | Test suite. Uses a pinned wrapper plus statistical surveys. | You change behaviour or defaults. |
 | `example/server.js` | Zero-dependency HTTP server. Serves `/api/config`, `/api/langs`, `/api/lang/:code`, `/api/samples`, `POST /api/slug`. | The API or options change. |
@@ -92,7 +92,7 @@ for (const t of c.patterns.find(p => p.id === 'review').templates) {
 2. Fill `locale`: `id`, `label`, `titleCase` (`en` | `de` | `es`), `article` (`en-a-an` or `none`), optional `joinerAlt`, and `smallWords`.
 3. Rewrite `joiner`, stop words, connectors, quirky modifiers, numbers, all template pools, and every pattern’s triggers/templates. Prefer fixed articles inside templates; avoid frames that need gender agreement with unknown keywords.
 4. Keep template characters to `[a-z0-9{}.,:;?!'-]` (accents belong in titles via keywords, not template literals, so validation and slugs stay clean).
-5. Add the language to `langs/samples.json`. Each language is a list of `{ keywords, text }` objects. Keep a three-keyword demo with ~50/40/10 keyword weights first: a fresh visit loads that object, and Refresh cycles the later ones.
+5. Add a sample list for the language under `langs/samples.json` if it should have its own. Each entry is `{ keywords, text }` and may include a `label`. `keywords` may be a string or an array. A fresh visit loads the first object, and Refresh cycles the rest. A language with no list uses the English samples.
 6. Add `langs/xx.json` to the `files` list in `package.json`. It is an explicit whitelist, and a pack that is not listed is not published. `langs/samples.json` is listed on its own so the example site can serve it from an install.
 7. The example site picks up new packs from the `langs/` folder automatically (`GET /api/langs`).
 8. Add smoke tests (load pack, non-empty slug/title, `explain().lang`, weight check if you added a sample).

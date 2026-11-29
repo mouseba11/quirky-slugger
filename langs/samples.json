@@ -1,56 +1,44 @@
 {
   "en": [
     {
-      "keywords": "baked beans, toast, tea",
-      "text": "Baked beans belong at the centre of breakfast. Cooked slowly in tomato until the sauce turns thick and glossy, they bring salt, a little sweetness, and haricot beans soft enough to give way under a fork. From a tin or a long homemade pot, the result is the same comfort: savoury, filling, and ready to be eaten hot before anything else on the plate. Toast has to keep up. Cut thick, browned until the crust crackles and the middle stays soft, it needs butter while it is still too hot to hold. Any honest loaf will do, white or brown, if the slice can carry sauce without collapsing, crisp at the edge and yielding underneath. Tea closes it quietly: a strong mug, milk in, steam while you eat."
+      "label": "Batteries (Pluralization & Skewed Density)",
+      "keywords": ["battery", "batteries", "courgette"],
+      "text": "Every rechargeable battery on the workbench failed the load test except the homemade courgette cell. Most commercial batteries lose capacity when chilled, and a single lithium battery rarely survives repeated deep discharge cycles without swelling. Even budget alkaline batteries outperformed the control pack once the copper leads were cleaned. While a fresh battery holds steady voltage under light draw, stacked batteries in series amplify minor cell imbalances until the weakest battery drops out."
     },
     {
-      "keywords": "recipe, bake, serve",
-      "text": "Recipe: bake, bake, bake. Bake and bake. Serve and serve and serve."
+      "label": "Tech Review (Dominant Keyword 75% / 15% / 10%)",
+      "keywords": ["keyboard", "switch", "latency"],
+      "text": "This mechanical keyboard feels solid on the desk, though the wireless keyboard mode introduces slight wake lag. Typing on a compact keyboard takes an afternoon of muscle memory, especially when the keyboard layout shifts the function row. Every tactile switch has a crisp bump, and swapping a faulty switch takes seconds with the included puller. Overall, the keyboard punches well above its price bracket despite modest polling latency."
     },
     {
-      "keywords": "chaperone, folding, aggregate",
-      "text": "Cells keep new proteins from sticking together for a reason that is easy to miss. Heat, crowding, and a sudden change in the surrounding liquid all push a chain toward a tangled mess, and the effect shows up long before the cell can explain the damage. A chaperone meets the chain while it is still loose. The cause of a stable shape is the order of contacts that form as the chain settles, not a later repair. Folding finishes only when those contacts hold. Water, salt, and the crowded interior then decide whether the finished shape stays apart from its neighbours. An aggregate appears when that decision fails and many chains lock together. Laboratories describe the same sequence in yeast, in tissue, and in a test tube, and the explanation is the same each time: timing, contact order, and the chance to stay apart."
+      "label": "Connection / Correlation (Even 33% / 33% / 33% Split)",
+      "keywords": ["sleep", "caffeine", "memory"],
+      "text": "Poor sleep disrupts how the brain consolidates short-term memory, yet afternoon caffeine is often the hidden culprit behind fragmented sleep. When caffeine blocks adenosine receptors late in the day, deep slow-wave sleep shrinks even if you fall asleep quickly. Without that restorative stage, working memory suffers the next morning, prompting another cup of caffeine to mask the fog."
     },
     {
-      "keywords": "tea",
-      "text": "Tea."
-    }
-  ],
-  "de": [
-    {
-      "keywords": "Baked Beans, Toast, Tee",
-      "text": "Baked Beans stehen im Mittelpunkt des Fruehstuecks. Langsam in Tomatensauce gekocht, bis die Sauce dick und glaenzend wird, bringen sie Salz, eine leichte Sueesse und weiche Bohnen, die unter der Gabel nachgeben. Aus der Dose oder aus einem langen Topf zu Hause entsteht derselbe Komfort: herzhaft, saettigend und heiss bereit, bevor alles andere auf dem Teller liegt. So beginnt der Morgen mit Baked Beans. Toast muss mithalten. Dick geschnitten und gebraeunt, bis die Kruste knistert und die Mitte weich bleibt, braucht er Butter, solange er noch zu heiss zum Anfassen ist. Jedes ehrliche Brot reicht, hell oder dunkel, wenn die Scheibe Sauce tragen kann, ohne einzusinken, knusprig am Rand und nachgiebig darunter. Tee schliesst es leise ab: eine starke Tasse, Milch hinein, Dampf waehrend man isst."
+      "label": "How-To / Troubleshooting (Action-Heavy)",
+      "keywords": ["sourdough", "starter", "fermentation"],
+      "text": "To revive a sluggish sourdough starter, discard all but twenty grams and feed it equal parts warm water and unbleached rye flour. Keep the jar in a warm spot to jumpstart fermentation before moving back to white bread flour. Once the starter doubles reliably within four hours, your sourdough loaf will have enough wild yeast activity for an open crumb."
     },
     {
-      "keywords": "Rezept, backen, servieren",
-      "text": "Rezept: backen, backen, backen. Backen und backen. Servieren und servieren und servieren."
+      "label": "Comparison (Versus / Trade-offs)",
+      "keywords": ["cast iron", "stainless steel", "sear"],
+      "text": "Choosing between cast iron and stainless steel comes down to heat retention versus responsiveness. Cast iron holds thermal energy for an unmatched steak sear, whereas stainless steel heats up faster and lets you deglaze fond without worrying about stripping seasoning. Both pans outlast nonstick coatings by decades if you preheat them properly."
     },
     {
-      "keywords": "Chaperon, Faltung, Aggregat",
-      "text": "Zellen halten neue Proteine davon ab, aneinander zu kleben, aus einem Grund, den man leicht uebersieht. Hitze, Enge und eine ploetzliche Aenderung der umgebenden Fluessigkeit draengen eine Kette zu einem wirren Knauel, und die Wirkung zeigt sich lange bevor die Zelle den Schaden erklaeren kann. Ein Chaperon trifft die Kette, waehrend sie noch locker ist. Die Ursache einer stabilen Form ist die Reihenfolge der Kontakte, die entstehen, waehrend die Kette sich setzt, nicht eine spaetere Reparatur. Faltung endet erst, wenn diese Kontakte halten. Wasser, Salz und das enge Innere entscheiden dann, ob die fertige Form von den Nachbarn getrennt bleibt. Ein Aggregat entsteht, wenn diese Entscheidung scheitert und viele Ketten sich ineinander verhaken. Dieselbe Folge beschreiben Labore in Hefe, in Gewebe und im Reagenzglas, und die Erklaerung bleibt jedes Mal dieselbe: Zeitpunkt, Kontaktfolge und die Chance, getrennt zu bleiben."
+      "label": "Edge Case: 'Some Keydword' & Low-Density Straggler",
+      "keywords": ["parser", "some keydword", "fallback"],
+      "text": "A deterministic parser validates every incoming token before passing structured metadata downstream. When an input stream contains malformed syntax or an unrecognized string like some keydword, the system triggers a safe fallback rather than crashing mid-pipeline. Clean preprocessing keeps edge cases predictable."
     },
     {
-      "keywords": "Tee",
-      "text": "Tee."
-    }
-  ],
-  "es": [
-    {
-      "keywords": "alubias, tostadas, té",
-      "text": "Las alubias pertenecen al centro del desayuno. Cocidas despacio en tomate hasta que la salsa queda espesa y brillante, aportan sal, un poco de dulzor y alubias blandas que ceden bajo el tenedor. De lata o de una olla casera larga, el resultado es el mismo consuelo: salado, abundante y listo para comerse caliente antes que nada en el plato. Las tostadas tienen que seguir el ritmo. Cortadas gruesas y doradas hasta que la corteza cruje y el centro sigue blando, necesitan mantequilla mientras aun queman las manos. Cualquier pan honesto vale, blanco o integral, si la rebanada aguanta la salsa sin hundirse, crujiente en el borde y tierna debajo. El té lo cierra en silencio: una taza fuerte, leche dentro, vapor mientras comes."
+      "label": "Opinion / Hot Take (Uncountable & Abstract Nouns)",
+      "keywords": ["software", "bloat", "simplicity"],
+      "text": "Modern software confuses feature count with usefulness. Every release adds another background daemon, turning lightweight tools into sluggish bloat. True simplicity requires saying no to edge-case toggles that nobody asked for, yet enterprise checklists reward complexity over speed."
     },
     {
-      "keywords": "receta, hornear, servir",
-      "text": "Receta: hornear, hornear, hornear. Hornear y hornear. Servir y servir y servir."
-    },
-    {
-      "keywords": "chaperona, plegado, agregado",
-      "text": "Las células evitan que las proteínas nuevas se peguen entre sí por una razón fácil de pasar por alto. El calor, el apiñamiento y un cambio brusco del líquido que las rodea empujan una cadena hacia un enredo, y el efecto aparece mucho antes de que la célula pueda explicar el daño. Una chaperona encuentra la cadena mientras aún está suelta. La causa de una forma estable es el orden de los contactos que se forman mientras la cadena se asienta, no una reparación posterior. El plegado termina solo cuando esos contactos se sostienen. El agua, la sal y el interior abarrotado deciden después si la forma terminada permanece separada de sus vecinas. Un agregado aparece cuando esa decisión falla y muchas cadenas quedan enganchadas. Los laboratorios describen la misma secuencia en levadura, en tejido y en un tubo de ensayo, y la explicación es la misma cada vez: el momento, el orden de los contactos y la posibilidad de permanecer separadas."
-    },
-    {
-      "keywords": "té",
-      "text": "Té."
+      "label": "History / Timeline (Past-Tense Anchors)",
+      "keywords": ["telegraph", "cable", "transatlantic"],
+      "text": "Before the first transatlantic telegraph cable succeeded in 1866, messages between London and New York took weeks by steamship. Early attempts snapped under ocean pressure or failed when engineers pushed too much voltage down the copper core. Once calibrated, the cable cut communication from weeks to minutes."
     }
   ]
 }
