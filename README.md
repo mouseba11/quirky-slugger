@@ -361,7 +361,7 @@ cd quirky-slugger
 npm start
 ```
 
-Then open http://localhost:4000. Use the **Language** dropdown (English / Deutsch / Español) next to Generate. Each language loads its pack into Config and a matching baked-beans-style sample (weights stay about 50% / 40% / 10%). The tester also has quirks, quirk factor, and seed controls.
+Then open http://localhost:4000. Use the **Language** dropdown (English / Deutsch / Español) next to Generate. Each language loads its pack into Config and starts on the baked-beans sample (weights stay about 50% / 40% / 10%). **Refresh**, beside that dropdown, cycles the other samples for the language: a short keyword-heavy text, a longer passage where the keywords are rare, and a single keyword. It fills the keywords and text, keeps that draft in this browser, and runs Generate. The tester also has quirks, quirk factor, and seed controls.
 
 The sample, the edited config and the log are kept in this browser's `localStorage` only. The log is newest first, up to 200 attempts. Nothing is sent anywhere else. Click a log row to reload an attempt, or use Clear log.
 

@@ -102,6 +102,7 @@
   <label style="margin:0">Language
     <select id="lang" aria-label="Language"></select>
   </label>
+  <button id="refreshSample" type="button" disabled>Refresh</button>
   <label style="margin:0"><input type="checkbox" id="quirks"> Quirks</label>
   <label style="margin:0">Factor
     <input type="range" id="quirkFactor" min="0" max="1" step="0.05" value="0.7">
@@ -116,7 +117,7 @@
   </label>
   <span class="muted">Same input and same seed always give the same slug.</span>
 </div>
-<p class="muted">Opening this tab loads the sample and the config from Config. The baked beans text is only an example.</p>
+<p class="muted">Opening this tab loads the sample and the config from Config. Refresh cycles the other samples for this language, fills the form, and runs Generate. The baked beans text is the first sample.</p>
 
 <div id="result" hidden>
   <fieldset id="output">
@@ -155,7 +156,7 @@
 <p id="configStatus" class="warn"></p>
 
 <h2>Test sample</h2>
-<p class="muted">Keywords and text for the tester. The baked beans sample is only an example. Switching to Tester fills the form with this, and runs it with the config below.</p>
+<p class="muted">Keywords and text for the tester. The baked beans sample is the first of several. Switching to Tester fills the form with this. Refresh on Tester steps through the other built-in samples for this language.</p>
 <label for="sampleKeywords">Keywords (comma separated)</label>
 <input type="text" id="sampleKeywords" autocomplete="off">
 <label for="sampleText" id="sampleTextLabel">Text (first 256 words are used)</label>
@@ -225,9 +226,25 @@ function patternSig(patterns) {
 function patternSigKey() { return 'quirky-slugger-pattern-sig-' + currentLang; }
 function sampleKey() { return SAMPLE_KEY + '-' + currentLang; }
 
+function sampleList(lang) {
+  const raw = samples[lang] || samples.en || [];
+  const list = Array.isArray(raw) ? raw : (raw && typeof raw === 'object' ? [raw] : []);
+  return list
+    .filter((item) => item && typeof item === 'object')
+    .map((item) => ({ keywords: String(item.keywords || ''), text: String(item.text || '') }));
+}
+
 function sampleFor(lang) {
-  const s = samples[lang] || samples.en || { keywords: '', text: '' };
-  return { keywords: s.keywords || '', text: s.text || '' };
+  return sampleList(lang)[0] || { keywords: '', text: '' };
+}
+
+function sampleIndexFor(lang, keywords, text, fallback) {
+  const list = sampleList(lang);
+  const matched = list.findIndex((item) => item.keywords === keywords && item.text === text);
+  if (matched >= 0) return matched;
+  const stored = Number(fallback);
+  if (Number.isInteger(stored) && stored >= 0 && stored < list.length) return stored;
+  return 0;
 }
 
 const SCALAR_KEYS = ['maxWords', 'maxSlugLength', 'joiner', 'keywordWeight', 'minScore', 'patternSpread', 'sharedFactor', 'connectFactor', 'joinerVariantFactor', 'pluralFactor', 'quirks', 'quirkFactor'];
@@ -294,6 +311,7 @@ let settingHelp = {};
 let helpButton = null;
 let openPatterns = [];
 let criteria = { keywords: '', text: '', seed: '', randomSeed: true };
+let generateSeq = 0;
 
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
@@ -442,11 +460,14 @@ async function applyLanguage(code, opts) {
 
   const sample = sampleFor(currentLang);
   const storedSample = options.keepStored === false ? null : loadStored(sampleKey());
+  const keywords = storedSample && storedSample.keywords != null ? String(storedSample.keywords) : sample.keywords;
+  const text = storedSample && storedSample.text != null ? String(storedSample.text) : sample.text;
   criteria = {
-    keywords: storedSample && storedSample.keywords != null ? String(storedSample.keywords) : sample.keywords,
-    text: storedSample && storedSample.text != null ? String(storedSample.text) : sample.text,
+    keywords,
+    text,
     seed: storedSample && storedSample.seed != null ? String(storedSample.seed) : '',
-    randomSeed: storedSample ? storedSample.randomSeed !== false : true
+    randomSeed: storedSample ? storedSample.randomSeed !== false : true,
+    sampleIndex: sampleIndexFor(currentLang, keywords, text, storedSample && storedSample.sampleIndex)
   };
   persistSample();
   applySampleToTester();
@@ -510,14 +531,49 @@ function syncSampleFields() {
 }
 
 function readSampleFields() {
+  const keywords = $('sampleKeywords').value;
+  const text = $('sampleText').value;
   criteria = {
-    keywords: $('sampleKeywords').value,
-    text: $('sampleText').value,
+    keywords,
+    text,
     seed: $('sampleSeed').value.trim(),
-    randomSeed: $('sampleRandom').checked
+    randomSeed: $('sampleRandom').checked,
+    sampleIndex: sampleIndexFor(currentLang, keywords, text, criteria && criteria.sampleIndex)
   };
   persistSample();
   syncControls();
+}
+
+function refreshSample() {
+  const list = sampleList(currentLang);
+  if (!list.length) return;
+  const keywords = $('keywords').value;
+  const text = $('text').value;
+  let index = list.findIndex((item) => item.keywords === keywords && item.text === text);
+  if (index < 0) {
+    const stored = Number(criteria && criteria.sampleIndex);
+    index = Number.isInteger(stored) && stored >= 0 && stored < list.length ? stored : -1;
+  }
+  let next = (index + 1) % list.length;
+  if (list.length > 1) {
+    let guard = 0;
+    while (list[next].keywords === keywords && list[next].text === text && guard < list.length) {
+      next = (next + 1) % list.length;
+      guard += 1;
+    }
+  }
+  const chosen = list[next];
+  criteria = {
+    keywords: chosen.keywords,
+    text: chosen.text,
+    seed: $('seed').value.trim(),
+    randomSeed: $('randomSeed').checked,
+    sampleIndex: next
+  };
+  persistSample();
+  applySampleToTester();
+  syncSampleFields();
+  generate();
 }
 
 function showView() {
@@ -679,6 +735,7 @@ function show(data) {
 }
 
 async function generate() {
+  const seq = ++generateSeq;
   if ($('randomSeed').checked) $('seed').value = Math.random().toString(36).slice(2, 8);
   syncControls();
   const payload = {
@@ -721,6 +778,7 @@ async function generate() {
     data = { error: 'Could not reach the server: ' + e.message };
   }
 
+  if (seq !== generateSeq) return;
   show(data);
   addLog({
     time: Date.now(),
@@ -1083,7 +1141,7 @@ function renderEditor() {
 
 function useExample() {
   const sample = sampleFor(currentLang);
-  criteria = { keywords: sample.keywords, text: sample.text, seed: '', randomSeed: true };
+  criteria = { keywords: sample.keywords, text: sample.text, seed: '', randomSeed: true, sampleIndex: 0 };
   persistSample();
   syncSampleFields();
 }
@@ -1136,6 +1194,7 @@ $('tabConfig').addEventListener('click', () => go('config'));
 window.addEventListener('hashchange', showView);
 
 $('generate').addEventListener('click', generate);
+$('refreshSample').addEventListener('click', refreshSample);
 $('keywords').addEventListener('keydown', (e) => { if (e.key === 'Enter') generate(); });
 $('text').addEventListener('input', syncControls);
 $('quirks').addEventListener('input', syncControls);
@@ -1207,10 +1266,12 @@ Promise.all([
   fillLangSelect(langs);
   await applyLanguage(currentLang);
   $('generate').disabled = false;
+  $('refreshSample').disabled = false;
   showView();
 }).catch((e) => {
   $('configStatus').textContent = 'Could not load the default config' + (e && e.message ? ': ' + e.message : '.');
   $('generate').disabled = false;
+  $('refreshSample').disabled = false;
   showView();
 });
 </script>
