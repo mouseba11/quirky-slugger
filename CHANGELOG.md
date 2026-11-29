@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- A credits page for icons that are not part of the MIT code. The example header shows the snail, adapted in `example/snail.svg` from `noun_Snail_7838592.svg` (Snail by Alfan Zulkarnain, the Noun Project, CC BY 3.0). The credit is [CREDITS.md](CREDITS.md) and `/credits`.
 - The example site is part of the published package: `example/` (`server.js`, `index.html`, `settings-help.json`) and `langs/samples.json`. From an install, `node node_modules/@mouseba11/quirky-slugger/example/server.js` or `npm explore @mouseba11/quirky-slugger -- npm start`. From a clone, `npm start`.
 - Tester **Refresh** cycles the labelled English samples in `langs/samples.json`. A language with no list of its own uses these.
 - `pluralFactor` (default `0.3`), shown as Plurals in the example config. An eligible keyword has that chance of its English plural in the slug and the title. See Changed for the rule.

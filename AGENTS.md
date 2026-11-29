@@ -30,7 +30,10 @@ Run `npm test` after every change. It takes about 10 seconds because it runs sta
 | `langs/samples.json` | Example-site samples. `en` is a list of `{ label, keywords, text }`. `keywords` may be a string or an array. Published with the package so the example site can load them from an install. | The demo samples change. |
 | `package.json` | Name (`@mouseba11/quirky-slugger`), scripts, and the `files` whitelist that decides what is published. | A file must be added to or kept out of the package, or you add a language pack. |
 | `test.js` | Test suite. Uses a pinned wrapper plus statistical surveys. | You change behaviour or defaults. |
-| `example/server.js` | Zero-dependency HTTP server. Serves `/api/config`, `/api/langs`, `/api/lang/:code`, `/api/samples`, `POST /api/slug`. | The API or options change. |
+| `example/server.js` | Zero-dependency HTTP server. Serves `/api/config`, `/api/langs`, `/api/lang/:code`, `/api/samples`, `POST /api/slug`, `/snail.svg`, and `/credits`. | The API or options change. |
+| `example/snail.svg` | The snail mark on the example site. Adapted from `noun_Snail_7838592.svg`. | The mark changes. |
+| `CREDITS.md` | Third-party icons, and the license each one keeps. | An icon is copied in. |
+| `noun_Snail_7838592.svg` | The original Noun Project snail. Leave this file as it arrived. | Never. The derived mark is `example/snail.svg`. |
 | `example/index.html` | Demo page with Tester, Config, and a Language dropdown. | New `explain` fields or languages should be shown. |
 | `example/settings-help.json` | The **?** text for each config setting. One array of paragraphs per key. | The explanation of a setting changes. |
 | `docs/ALGORITHM.md` | Human explanation. | Behaviour that users should understand changes. |
@@ -38,7 +41,7 @@ Run `npm test` after every change. It takes about 10 seconds because it runs sta
 | `README.md` | Package documentation (install, API, languages, config, templates). | The API, config keys or placeholders change. |
 | `CHANGELOG.md` | Version history. | Every release, and any output-changing change. |
 
-Published: `index.js`, the config file, `langs/en.json`, `langs/de.json`, `langs/es.json`, `langs/samples.json`, `example/` (`server.js`, `index.html`, `settings-help.json`), `docs/`, `AGENTS.md`, `CHANGELOG.md` (plus `README.md`, `LICENSE` and `package.json`, which npm always includes). Not published: `test.js`. Run `npm run pack:check` to confirm.
+Published: `index.js`, the config file, `langs/en.json`, `langs/de.json`, `langs/es.json`, `langs/samples.json`, `example/` (`server.js`, `index.html`, `settings-help.json`, `snail.svg`, `credits.html`), `docs/`, `AGENTS.md`, `CHANGELOG.md`, `CREDITS.md`, `noun_Snail_7838592.svg` (plus `README.md`, `LICENSE` and `package.json`, which npm always includes). Not published: `test.js`. Run `npm run pack:check` to confirm. The code is MIT. The snail icon is CC BY 3.0.
 
 ## Rules
 

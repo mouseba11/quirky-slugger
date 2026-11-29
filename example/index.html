@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>quirky-slugger example</title>
+<link rel="icon" href="/snail.svg" type="image/svg+xml">
 <style>
   body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem 4rem; color: #222; background: #fff; color-scheme: light; }
   h1 { margin-bottom: .25rem; }
@@ -11,7 +12,9 @@
   h3 { font-size: .95rem; margin: .8rem 0 .3rem; }
   p.sub { margin-top: 0; color: #666; }
   header.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
-  header.top h1 { margin-bottom: 0; }
+  header.top h1 { margin-bottom: 0; display: flex; align-items: center; gap: .55rem; }
+  header.top h1 img { width: 2.4rem; height: 2.4rem; }
+  a.navlink { align-self: center; color: #174; }
   nav { display: flex; gap: .5rem; }
   label { display: block; font-weight: 600; margin: 1rem 0 .25rem; }
   input[type=text], input[type=number], textarea { width: 100%; box-sizing: border-box; padding: .5rem; font: inherit; border: 1px solid #bbb; border-radius: 4px; }
@@ -81,12 +84,14 @@
 </head>
 <body>
 <header class="top">
-  <h1>quirky-slugger</h1>
+  <h1><img src="/snail.svg" alt=""> quirky-slugger</h1>
   <nav>
     <button type="button" id="tabTester" class="tab active" aria-pressed="true">Tester</button>
     <button type="button" id="tabConfig" class="tab" aria-pressed="false">Config</button>
+    <a class="navlink" href="/credits">Credits</a>
   </nav>
 </header>
+<p class="muted">Snail by Alfan Zulkarnain from <a href="https://thenounproject.com/browse/icons/term/snail/" target="_blank" rel="noopener noreferrer" title="Snail Icons">Noun Project</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>).</p>
 <p class="sub" id="blurb">Enter keywords and some text, press Generate, and see the slug and how it was chosen.</p>
 
 <section id="viewTester">

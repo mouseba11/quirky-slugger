@@ -54,6 +54,18 @@ const server = http.createServer((req, res) => {
     return send(res, 200, 'text/html; charset=utf-8', fs.readFileSync(path.join(__dirname, 'index.html')));
   }
 
+  if (req.method === 'GET' && (req.url === '/credits' || req.url === '/credits.html')) {
+    return send(res, 200, 'text/html; charset=utf-8', fs.readFileSync(path.join(__dirname, 'credits.html')));
+  }
+
+  if (req.method === 'GET' && req.url === '/snail.svg') {
+    return send(res, 200, 'image/svg+xml', fs.readFileSync(path.join(__dirname, 'snail.svg')));
+  }
+
+  if (req.method === 'GET' && req.url === '/noun_Snail_7838592.svg') {
+    return send(res, 200, 'image/svg+xml', fs.readFileSync(path.join(ROOT, 'noun_Snail_7838592.svg')));
+  }
+
   if (req.method === 'GET' && req.url === '/api/config') {
     return send(res, 200, 'application/json; charset=utf-8', fs.readFileSync(CONFIG_PATH));
   }
