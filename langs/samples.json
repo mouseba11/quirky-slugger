@@ -1,44 +1,64 @@
 {
   "en": [
     {
-      "label": "Batteries (Pluralization & Skewed Density)",
+      "label": "Organic Electrochemistry (Skewed Outlier)",
       "keywords": ["battery", "batteries", "courgette"],
-      "text": "Every rechargeable battery on the workbench failed the load test except the homemade courgette cell. Most commercial batteries lose capacity when chilled, and a single lithium battery rarely survives repeated deep discharge cycles without swelling. Even budget alkaline batteries outperformed the control pack once the copper leads were cleaned. While a fresh battery holds steady voltage under light draw, stacked batteries in series amplify minor cell imbalances until the weakest battery drops out."
+      "text": "Every rechargeable battery on the lab bench failed the load test except our homemade courgette cell. Most commercial batteries lose capacity when chilled, and a single lithium battery rarely survives repeated deep discharge cycles without swelling. Even budget alkaline batteries outperformed the control pack once the copper leads were cleaned. While a fresh battery holds steady voltage under light draw, stacked batteries in series amplify minor cell imbalances until the weakest battery drops out."
     },
     {
-      "label": "Tech Review (Dominant Keyword 75% / 15% / 10%)",
-      "keywords": ["keyboard", "switch", "latency"],
-      "text": "This mechanical keyboard feels solid on the desk, though the wireless keyboard mode introduces slight wake lag. Typing on a compact keyboard takes an afternoon of muscle memory, especially when the keyboard layout shifts the function row. Every tactile switch has a crisp bump, and swapping a faulty switch takes seconds with the included puller. Overall, the keyboard punches well above its price bracket despite modest polling latency."
+      "label": "Quantum Epistemology (75% / 15% / 10% Dominance)",
+      "keywords": ["observer", "eigenstate", "cat"],
+      "text": "Every conscientious observer claims to leave the experiment undisturbed, yet the moment an observer peeks inside the box, the wavefunction collapses anyway. A theoretical observer can write elegant equations all afternoon, but a practical observer eventually has to open the lid. Until that measurement happens, the system lingers in a fragile eigenstate, neither committed nor resolved—which is deeply inconvenient if you happen to be the cat."
     },
     {
-      "label": "Connection / Correlation (Even 33% / 33% / 33% Split)",
-      "keywords": ["sleep", "caffeine", "memory"],
-      "text": "Poor sleep disrupts how the brain consolidates short-term memory, yet afternoon caffeine is often the hidden culprit behind fragmented sleep. When caffeine blocks adenosine receptors late in the day, deep slow-wave sleep shrinks even if you fall asleep quickly. Without that restorative stage, working memory suffers the next morning, prompting another cup of caffeine to mask the fog."
+      "label": "Game Theory & Coffee (Even 33% / 33% / 33% Tie)",
+      "keywords": ["entropy", "espresso", "equilibrium"],
+      "text": "Left unattended on a faculty desk, hot espresso surrenders rapidly to thermodynamic entropy, cooling toward room temperature in an irreversible march toward equilibrium. Yet without that morning espresso, the researcher's own mental entropy spikes, making any rational Nash equilibrium impossible to calculate before noon."
     },
     {
-      "label": "How-To / Troubleshooting (Action-Heavy)",
-      "keywords": ["sourdough", "starter", "fermentation"],
-      "text": "To revive a sluggish sourdough starter, discard all but twenty grams and feed it equal parts warm water and unbleached rye flour. Keep the jar in a warm spot to jumpstart fermentation before moving back to white bread flour. Once the starter doubles reliably within four hours, your sourdough loaf will have enough wild yeast activity for an open crumb."
+      "label": "Topology & Doughnuts (Compound Terms)",
+      "keywords": ["topology", "coffee mug", "doughnut"],
+      "text": "To a seasoned topologist, a glazed doughnut and a ceramic coffee mug are fundamentally the same object. Through continuous deformation without tearing or gluing, the handle of the coffee mug stretches smoothly into the ring of the doughnut. Topology ignores rigid geometry entirely, caring only that both shapes preserve a single continuous hole."
     },
     {
-      "label": "Comparison (Versus / Trade-offs)",
-      "keywords": ["cast iron", "stainless steel", "sear"],
-      "text": "Choosing between cast iron and stainless steel comes down to heat retention versus responsiveness. Cast iron holds thermal energy for an unmatched steak sear, whereas stainless steel heats up faster and lets you deglaze fond without worrying about stripping seasoning. Both pans outlast nonstick coatings by decades if you preheat them properly."
+      "label": "Academic Peer Review (Abstract Nouns)",
+      "keywords": ["methodology", "reviewer", "citations"],
+      "text": "Reviewer Two demanded three additional citations from papers published in 1994 and questioned the statistical methodology on page four without offering an alternative. While the core methodology remains sound, adding those legacy citations satisfies the gatekeepers and moves the manuscript one step closer to publication."
     },
     {
-      "label": "Edge Case: 'Some Keydword' & Low-Density Straggler",
-      "keywords": ["parser", "some keydword", "fallback"],
-      "text": "A deterministic parser validates every incoming token before passing structured metadata downstream. When an input stream contains malformed syntax or an unrecognized string like some keydword, the system triggers a safe fallback rather than crashing mid-pipeline. Clean preprocessing keeps edge cases predictable."
+      "label": "Gödel & Edge Cases (Typo & Fallback)",
+      "keywords": ["axiom", "incompleteness", "paradox"],
+      "text": "Any formal system expressive enough to do basic arithmetic inevitably runs into Gödel's incompleteness theorems. You can patch a stubborn paradox by introducing a shiny new axiom, only to discover a fresh unprovable statement waiting quietly at the boundary of your logic."
     },
     {
-      "label": "Opinion / Hot Take (Uncountable & Abstract Nouns)",
-      "keywords": ["software", "bloat", "simplicity"],
-      "text": "Modern software confuses feature count with usefulness. Every release adds another background daemon, turning lightweight tools into sluggish bloat. True simplicity requires saying no to edge-case toggles that nobody asked for, yet enterprise checklists reward complexity over speed."
+      "label": "Bayesian Stubbornness (Prior vs. Evidence)",
+      "keywords": ["bayesian", "prior", "hypothesis"],
+      "text": "A strict Bayesian updates their hypothesis proportionally whenever new experimental evidence arrives. In practice, however, an academic with a sufficiently dogmatic prior can stare directly at contradictory data and barely budge their posterior probability by a decimal place."
     },
     {
-      "label": "History / Timeline (Past-Tense Anchors)",
-      "keywords": ["telegraph", "cable", "transatlantic"],
-      "text": "Before the first transatlantic telegraph cable succeeded in 1866, messages between London and New York took weeks by steamship. Early attempts snapped under ocean pressure or failed when engineers pushed too much voltage down the copper core. Once calibrated, the cable cut communication from weeks to minutes."
+      "label": "Astrophysics & Scale (Logarithmic Orders)",
+      "keywords": ["dark matter", "galaxy", "singularity"],
+      "text": "Stars near the outer edge of a spiral galaxy orbit far too quickly for visible mass alone to hold them in place, pointing directly to an invisible halo of dark matter. Push the mass density in the opposite direction—all the way to zero volume at the core—and general relativity breaks down completely at a gravitational singularity."
+    },
+    {
+      "label": "Linguistics & Syntax (Recursive Ambiguity)",
+      "keywords": ["syntax", "semantics", "recursion"],
+      "text": "Colorless green ideas sleep furiously because grammatical syntax cares nothing for coherent semantics. Linguists love testing how much center-embedded recursion a human brain can parse before a perfectly valid sentence collapses into incomprehensible noise."
+    },
+    {
+      "label": "Information Theory (Signal vs. Noise)",
+      "keywords": ["shannon", "bandwidth", "noise"],
+      "text": "Claude Shannon proved that reliable communication is possible even across a noisy channel, provided you stay below the theoretical bandwidth limit. Unfortunately, no error-correcting code can rescue a ninety-minute faculty meeting that contains zero bits of actual information."
+    },
+    {
+      "label": "Chaos Theory (Sensitive Dependence)",
+      "keywords": ["attractor", "chaos", "butterfly"],
+      "text": "Deterministic chaos does not mean random; it means your initial rounding error just ruined next week's forecast. A tiny perturbation—the proverbial butterfly flapping its wings—sends nearby trajectories spiraling onto wildly different branches of a strange attractor."
+    },
+    {
+      "label": "Philosophy of Science (Falsifiability)",
+      "keywords": ["popper", "falsifiable", "conjecture"],
+      "text": "Karl Popper argued that a bold conjecture only earns scientific status if you can specify what evidence would prove it wrong. Any theory elastic enough to explain every conceivable outcome isn't profound—it simply isn't falsifiable."
     }
   ]
 }
