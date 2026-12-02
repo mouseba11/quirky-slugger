@@ -258,6 +258,15 @@ The example site shows the same information on a web page. Pattern rows whose sc
 | `survey` | systematic, scholarly, citation, bibliography | A Survey of Baked Beans and Toast |
 | `case` | clinical, diagnosis, prognosis, symptom | A Clinical Study of Baked Beans and Toast |
 | `definition` | defined, definition, denotes | Defining Baked Beans and Toast |
+| `developer` | developer, code, api, repository, commit, library | Baked Beans and Toast for Developers |
+| `testing` | testing, tester, qa, bug, regression, flaky | Testing Baked Beans and Toast |
+| `writing` | documentation, docs, readme, changelog, glossary | Documenting Baked Beans and Toast |
+| `operations` | deployment, server, pipeline, incident, outage | A Runbook for Baked Beans and Toast |
+| `security` | security, vulnerability, authentication, encryption | Securing Baked Beans and Toast |
+| `debugging` | debug, error, crash, traceback, breakpoint | Debugging Baked Beans and Toast |
+| `architecture` | architecture, design, schema, coupling, monolith | Designing Baked Beans and Toast |
+| `performance` | latency, benchmark, profiler, bottleneck | Baked Beans and Toast: Running Faster |
+| `migration` | migrate, upgrade, deprecated, legacy | Migrating Baked Beans and Toast |
 | `default`, `spotlight`, `essentials` | none (generic) | All About Baked Beans and Toast |
 
 Each title in the last column is one real template rendered for those two keywords. Every pattern has several templates; they live in the language pack, [`langs/en.json`](../langs/en.json). Subject patterns (`history`, `nature`, `people`, `place`, `science`, `statistics`, `sport`, `objects`, `culture`, `society`, `food`, `health`, `tech`) are for what a page is about. Each one has its own templates, so a title still reads when the keywords are two unrelated topics, and a history title does not come out in the voice of a field guide or a league table. Voice patterns (`recipe`, `review`, `howto`, and the rest of that kind) stay available, but their triggers leave out words encyclopedia prose uses in passing, such as `how`, `new` and `system`. Purpose patterns (`method`, `finding`, `survey`, `case`, `definition`) are for scientific and academic pages, and follow why the page exists: how something was done, what was found, what the field has published, one clinical case, what a term means. They have short lists of intent words, so a single hit counts for a lot, and they leave out words that are likely topics (`case`, `patient`, `meaning`) or that other patterns own (`review`, `literature`, `report`). The bare word `review` no longer selects the `review` pattern, because it is as common in a paper as in a product page. A page that says only "review" falls to a generic pattern. Text that matches nothing still gets a plain title from `default`, `spotlight` or `essentials`, and any pattern can draw a plain frame such as `Notes on ...` from the shared pool.

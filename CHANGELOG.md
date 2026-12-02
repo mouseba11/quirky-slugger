@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Nine English samples for the software patterns, after the existing ones, so **Refresh** reaches them.
+- Nine English patterns for software pages: `developer`, `testing`, `writing`, `operations`, `security`, `debugging`, `architecture`, `performance`, `migration`. Plain templates only. Existing inputs can now produce different titles.
 - A credits page for icons that are not part of the MIT code. The example header shows the snail, adapted in `example/snail.svg` from `noun_Snail_7838592.svg` (Snail by Alfan Zulkarnain, the Noun Project, CC BY 3.0). The credit is [CREDITS.md](CREDITS.md) and `/credits`.
 - The example site is part of the published package: `example/` (`server.js`, `index.html`, `settings-help.json`) and `langs/samples.json`. From an install, `node node_modules/@mouseba11/quirky-slugger/example/server.js` or `npm explore @mouseba11/quirky-slugger -- npm start`. From a clone, `npm start`.
 - Tester **Refresh** cycles the labelled English samples in `langs/samples.json`. A language with no list of its own uses these.
