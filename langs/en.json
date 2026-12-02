@@ -1176,6 +1176,256 @@
       ]
     },
     {
+      "id": "developer",
+      "triggers": [
+        "developer",
+        "programming",
+        "code",
+        "codebase",
+        "api",
+        "repository",
+        "commit",
+        "refactor",
+        "library",
+        "framework",
+        "javascript",
+        "typescript",
+        "python",
+        "compiler",
+        "runtime",
+        "dependency",
+        "endpoint",
+        "sdk",
+        "git",
+        "github",
+        "npm"
+      ],
+      "templates": [
+        "{kw}-for-developers",
+        "working-with-{kw}-in-code",
+        "{kw}:-an-implementation-walkthrough",
+        "building-with-{kw}",
+        "{kw}:-notes-from-the-codebase",
+        "coding-with-{kw}",
+        "implementing-{kw}",
+        "refactoring-{kw}",
+        "{kw}:-a-code-walkthrough",
+        "{kw}-in-your-codebase",
+        "writing-code-for-{kw}",
+        "{kw}:-the-implementation"
+      ]
+    },
+    {
+      "id": "testing",
+      "triggers": [
+        "testing",
+        "tester",
+        "qa",
+        "bug",
+        "regression",
+        "assertion",
+        "flaky",
+        "reproduce",
+        "defect",
+        "coverage"
+      ],
+      "templates": [
+        "testing-{kw}",
+        "{kw}:-a-test-plan",
+        "{kw}:-what-testers-should-check",
+        "regression-testing-{kw}",
+        "{kw}:-finding-the-bugs",
+        "testing-notes-on-{kw}",
+        "writing-tests-for-{kw}",
+        "{kw}-under-test",
+        "{kw}:-test-coverage",
+        "{kw}:-reproducing-the-bugs"
+      ]
+    },
+    {
+      "id": "writing",
+      "triggers": [
+        "documentation",
+        "docs",
+        "readme",
+        "changelog",
+        "docstring",
+        "manual",
+        "wording",
+        "glossary",
+        "documented"
+      ],
+      "templates": [
+        "documenting-{kw}",
+        "{kw}:-the-documentation",
+        "a-documentation-reference-for-{kw}",
+        "writing-docs-for-{kw}",
+        "{kw}:-the-readme",
+        "{kw}:-notes-for-technical-writers",
+        "a-readme-for-{kw}",
+        "{kw}:-reference-documentation",
+        "{kw}:-the-changelog",
+        "{kw}:-documentation-for-newcomers"
+      ]
+    },
+    {
+      "id": "operations",
+      "triggers": [
+        "deploy",
+        "deployment",
+        "server",
+        "pipeline",
+        "docker",
+        "container",
+        "configuration",
+        "incident",
+        "monitoring",
+        "outage",
+        "devops",
+        "infrastructure",
+        "rollback"
+      ],
+      "templates": [
+        "deploying-{kw}",
+        "{kw}-in-production",
+        "running-{kw}-in-production",
+        "a-runbook-for-{kw}",
+        "{kw}:-deployment-notes",
+        "operating-{kw}",
+        "shipping-{kw}-to-production",
+        "rolling-out-{kw}",
+        "{kw}:-incident-notes",
+        "{kw}:-the-deployment-checklist"
+      ]
+    },
+    {
+      "id": "security",
+      "triggers": [
+        "security",
+        "vulnerability",
+        "exploit",
+        "authentication",
+        "encryption",
+        "password",
+        "permission",
+        "patch",
+        "malware",
+        "phishing",
+        "firewall"
+      ],
+      "templates": [
+        "securing-{kw}",
+        "{kw}:-security-notes",
+        "threat-modelling-{kw}",
+        "hardening-{kw}",
+        "{kw}:-the-security-checklist",
+        "{kw}:-closing-the-vulnerabilities",
+        "{kw}:-the-security-vulnerabilities",
+        "security-hardening-for-{kw}"
+      ]
+    },
+    {
+      "id": "debugging",
+      "triggers": [
+        "debug",
+        "debugger",
+        "error",
+        "exception",
+        "crash",
+        "stacktrace",
+        "traceback",
+        "troubleshoot",
+        "breakpoint",
+        "logging",
+        "broken",
+        "fix",
+        "null",
+        "segfault"
+      ],
+      "templates": [
+        "debugging-{kw}",
+        "troubleshooting-{kw}",
+        "{kw}:-chasing-down-the-error",
+        "fixing-{kw}",
+        "{kw}:-from-crash-to-fix",
+        "{kw}:-a-debugging-diary"
+      ]
+    },
+    {
+      "id": "architecture",
+      "triggers": [
+        "architecture",
+        "design",
+        "module",
+        "interface",
+        "schema",
+        "coupling",
+        "abstraction",
+        "microservice",
+        "monolith",
+        "layer",
+        "component",
+        "scalability"
+      ],
+      "templates": [
+        "designing-{kw}",
+        "{kw}:-the-architecture",
+        "inside-the-architecture-of-{kw}",
+        "{kw}:-design-decisions",
+        "structuring-{kw}",
+        "{kw}:-design-choices"
+      ]
+    },
+    {
+      "id": "performance",
+      "triggers": [
+        "performance",
+        "latency",
+        "throughput",
+        "benchmark",
+        "profiler",
+        "optimise",
+        "optimize",
+        "memory",
+        "cpu",
+        "slow",
+        "faster",
+        "cache",
+        "bottleneck"
+      ],
+      "templates": [
+        "{kw}-performance",
+        "{kw}:-running-faster",
+        "{kw}:-a-performance-tune-up",
+        "{kw}:-finding-the-bottleneck",
+        "benchmarking-{kw}",
+        "optimising-{kw}"
+      ]
+    },
+    {
+      "id": "migration",
+      "triggers": [
+        "migrate",
+        "migration",
+        "upgrade",
+        "deprecated",
+        "deprecation",
+        "legacy",
+        "porting",
+        "compatibility",
+        "breaking",
+        "version"
+      ],
+      "templates": [
+        "migrating-{kw}",
+        "upgrading-{kw}",
+        "{kw}:-the-migration-plan",
+        "porting-{kw}",
+        "{kw}:-moving-off-legacy-systems",
+        "{kw}:-upgrade-notes"
+      ]
+    },
+    {
       "id": "default",
       "triggers": [],
       "templates": [

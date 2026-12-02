@@ -244,13 +244,15 @@ Each pattern is an object:
 | `templates` | Plain title shapes. At least one is required. |
 | `quirkyTemplates` | Optional. Used only in quirks mode. |
 
-The default control set has 34 patterns: 31 with triggers, then the three generic ones.
+The default control set has 43 patterns: 40 with triggers, then the three generic ones.
 
 Subject patterns match what a page is about. They are aimed at encyclopedia text, where the keywords may be two unrelated topics: `history`, `nature`, `people`, `place`, `science`, `statistics`, `sport`, `objects`, `culture`, `society`, `food`, `health`, `tech`.
 
 Voice patterns match a way of writing, and their triggers are specific enough that ordinary encyclopedia prose does not select them: `recipe`, `review`, `howto`, `list`, `news`, `opinion`, `tips`, `personal`, `comfort`, `travel`. `connection` and `comparison` are for titles that join the keywords. `explainer` is for text that is working out why something happens.
 
 Purpose patterns match why a scientific or academic page exists: `method` (how it was done), `finding` (what was found), `survey` (what the field has published), `case` (one clinical case) and `definition` (what a term means). Their trigger lists are short and made of intent words, so one hit counts for a lot. They avoid words that are likely topics (`case`, `patient`, `meaning`) and words other patterns own (`review`, `literature`, `report`). The bare word `review` no longer selects the `review` pattern, because it is as common in a paper as in a product page. `review` keeps `rating`, `verdict`, `tested`, `unboxing`, `recommend` and `buyer`. `de` and `es` have the same pattern ids, with plain translations.
+
+Software patterns match the work behind a technical page: `developer` (code), `testing`, `writing` (documentation), `operations` (deployment), `security`, `debugging`, `architecture`, `performance` and `migration`. Their titles carry a word quirky-persona matches, such as `Developers`, `Testing` or `Runbook`. They are in the English pack only.
 
 `default`, `spotlight` and `essentials` have no triggers. They are used when nothing else matches. Any pattern can also draw a plain frame (`Notes on ...`, `... : An Overview`, `A Brief Introduction to ...`) from the shared pool.
 

@@ -59,6 +59,51 @@
       "label": "Philosophy of Science (Falsifiability)",
       "keywords": ["popper", "falsifiable", "conjecture"],
       "text": "Karl Popper argued that a bold conjecture only earns scientific status if you can specify what evidence would prove it wrong. Any theory elastic enough to explain every conceivable outcome isn't profound—it simply isn't falsifiable."
+    },
+    {
+      "label": "Developer (Webhook Client)",
+      "keywords": ["webhook"],
+      "text": "We refactored the code that handles every webhook. The API client now lives in its own library, each endpoint has typed TypeScript wrappers, and one commit removes a runtime dependency the repository no longer needs."
+    },
+    {
+      "label": "QA Testing (Flaky Login)",
+      "keywords": ["login form"],
+      "text": "Our testers found a regression in the login form. The assertion is flaky and hard to reproduce, so we added coverage for the empty password and logged each bug with the steps that trigger the defect."
+    },
+    {
+      "label": "Technical Writing (Stale Readme)",
+      "keywords": ["command line"],
+      "text": "The documentation for the command line has drifted. The readme names a flag that was renamed, the changelog skips two releases, and the docstring wording disagrees with the manual and the glossary."
+    },
+    {
+      "label": "DevOps (Failed Deployment)",
+      "keywords": ["database"],
+      "text": "The deployment failed in the pipeline when the database container started with the wrong configuration. Monitoring raised an incident, the server stayed unhealthy, and a rollback ended the outage."
+    },
+    {
+      "label": "Security (Session Tokens)",
+      "keywords": ["session token"],
+      "text": "A vulnerability let an exploit reuse an old session token and skip authentication. The patch rotates the token on every password change, tightens each permission, and adds encryption at rest."
+    },
+    {
+      "label": "Debugging (Null Crash)",
+      "keywords": ["file upload"],
+      "text": "A large file upload crashes with a null error. The stacktrace points at the parser, so we set a breakpoint, add logging around the exception, and debug the broken branch before attempting a fix."
+    },
+    {
+      "label": "Architecture (Plugin System)",
+      "keywords": ["plugin"],
+      "text": "The design splits a monolith into modules. Each plugin component implements one interface and owns its schema, which lowers coupling between layers and keeps the abstraction small enough for scalability."
+    },
+    {
+      "label": "Performance (Slow Search)",
+      "keywords": ["search index"],
+      "text": "Search latency doubled after the index grew. A benchmark shows low throughput, memory pressure, and a slow cache; fixing that one bottleneck made queries faster without more CPU."
+    },
+    {
+      "label": "Migration (Legacy Config)",
+      "keywords": ["config file"],
+      "text": "The legacy config file format is deprecated. Before the next version we migrate every setting, write an upgrade script, and keep a compatibility shim so porting does not become a breaking change."
     }
   ]
 }
